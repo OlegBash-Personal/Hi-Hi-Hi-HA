@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &9040745903615989581
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3547490450047042864, guid: fae75abbbae18c2469c799090e003bec, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c71b290b6df23dc1da0ff06989a03940, type: 2}
+    - target: {fileID: 5722310523436913425, guid: fae75abbbae18c2469c799090e003bec, type: 3}
+      propertyPath: <max>k__BackingField
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6500633053644027695, guid: fae75abbbae18c2469c799090e003bec, type: 3}
+      propertyPath: m_Name
+      value: HellGolem
+      objectReference: {fileID: 0}
+    - target: {fileID: 6936633005415001265, guid: fae75abbbae18c2469c799090e003bec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6936633005415001265, guid: fae75abbbae18c2469c799090e003bec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6936633005415001265, guid: fae75abbbae18c2469c799090e003bec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7485480389765406832, guid: fae75abbbae18c2469c799090e003bec, type: 3}
+      propertyPath: <speed>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7485480389765406832, guid: fae75abbbae18c2469c799090e003bec, type: 3}
+      propertyPath: <damageDelay>k__BackingField
+      value: 10
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fae75abbbae18c2469c799090e003bec, type: 3}

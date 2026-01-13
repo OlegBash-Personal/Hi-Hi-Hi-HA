@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2364006988686936484
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1873150470882766582, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2104571395623861244, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2104571395623861244, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2104571395623861244, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2104571395623861244, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828767637612535906, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+      propertyPath: m_Name
+      value: HellGolemCardModel
+      objectReference: {fileID: 0}
+    - target: {fileID: 5497797536304022365, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5497797536309334653, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 7004385838391673429, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 9023091760088685768, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 1915976797225744189, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 3611488214410757212, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5114439613865808838, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 2198691123008236739, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536313617597, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 8999906901069206684, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    m_RemovedGameObjects:
+    - {fileID: 3110964072686001176, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127687, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127695, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127699, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127789, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127793, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127797, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127805, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127749, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127847, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127851, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127855, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127859, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127863, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127867, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    - {fileID: 5497797536304127871, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b5193f9121e14cb56af41ee8728980a7, type: 3}

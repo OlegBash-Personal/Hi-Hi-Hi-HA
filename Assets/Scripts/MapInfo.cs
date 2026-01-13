@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class MapInfo : MonoBehaviour
 {
     #region SingletonOneScene
+
     public static MapInfo Instance { get; private set; }
 
     private void Awake()
@@ -14,6 +14,7 @@ public class MapInfo : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+
         Instance = this;
     }
 
@@ -21,78 +22,73 @@ public class MapInfo : MonoBehaviour
     {
         if (Instance == this) Instance = null;
     }
+
     #endregion
 
     [SerializeField] private List<Tower> _enemyTowers = new List<Tower>();
     [SerializeField] private List<Tower> _playerTowers = new List<Tower>();
 
-    [SerializeField] private List<Unit> _enemyUnits = new List<Unit>();
-    [SerializeField] private List<Unit> _playerUnits = new List<Unit>();
+    [SerializeField] private List<Unit> _enemyWalkingUnits = new List<Unit>();
+    [SerializeField] private List<Unit> _playerWalkingUnits = new List<Unit>();
 
-    public bool TryGetNearestUnit(in Vector3 currentPosition, bool enemy, out Unit unit, out float distance)
+    [SerializeField] private List<Unit> _enemyFluUnits = new List<Unit>();
+    [SerializeField] private List<Unit> _playerFlyUnits = new List<Unit>();
+
+    private void Start()
     {
-        //Пока на коленке для теста, не хочу потом конфликтовать с уроком. 
+        SubscribeDestroy(_enemyTowers);
+        SubscribeDestroy(_playerTowers);
+        SubscribeDestroy(_enemyWalkingUnits);
+        SubscribeDestroy(_playerWalkingUnits);
+    }
 
-        _enemyUnits.RemoveAll(unit => unit == null);
-        _playerUnits.RemoveAll(unit => unit == null);
+    public void AddUnit(Unit unit)
+    {
+        List<Unit> list;
+        if (unit.isEnemy) list = unit.parameters.isFly ? _enemyFluUnits : _enemyWalkingUnits;
+        else list = unit.parameters.isFly ? _playerFlyUnits : _playerWalkingUnits;
 
-        if (_enemyUnits.Count <= 0 || _playerUnits.Count <= 0)
+        AddObjectToList(list, unit);
+    }
+
+
+    public bool TryGetNearestAnyUnit(in Vector3 currentPosition, bool enemy, out Unit unit, out float distance)
+    {
+        TryGetNearestWalkingUnit(currentPosition, enemy, out Unit walking, out float walkingDistance);
+        TryGetNearestFluUnit(currentPosition, enemy, out Unit fly, out float flyDistance);
+        if (flyDistance < walkingDistance)
         {
-            unit = null;
-            distance = 0f;
-            return false;
+            unit = fly;
+            distance = flyDistance;
         }
-
-        //
-
-        List<Unit> units = enemy ? _enemyUnits : _playerUnits;
-        unit = GetNearest(currentPosition, units, out distance);
+        else
+        {
+            unit = walking;
+            distance = walkingDistance;
+        }
 
         return unit;
     }
 
+    public bool TryGetNearestWalkingUnit(in Vector3 currentPosition, bool enemy, out Unit unit, out float distance)
+    {
+        List<Unit> units = enemy ? _enemyWalkingUnits : _playerWalkingUnits;
+        unit = GetNearest(currentPosition, units, out distance);
+        return unit;
+    }
+
+    public bool TryGetNearestFluUnit(in Vector3 currentPosition, bool enemy, out Unit unit, out float distance)
+    {
+        List<Unit> units = enemy ? _enemyFluUnits : _playerFlyUnits;
+        unit = GetNearest(currentPosition, units, out distance);
+        return unit;
+    }
+
+
     public Tower GetNearestTower(in Vector3 currentPosition, bool enemy)
     {
-        //Пока на коленке для теста, не хочу потом конфликтовать с уроком. 
-
-        _enemyTowers.RemoveAll(unit => unit == null);
-        _playerTowers.RemoveAll(unit => unit == null);
-
-        if (_enemyTowers.Count <= 0 || _playerTowers.Count <= 0)
-        {
-            return null;
-        }
-
-        //
-
         List<Tower> towers = enemy ? _enemyTowers : _playerTowers;
-
         return GetNearest(currentPosition, towers, out float distance);
-    } 
-
-    public string GameOver()
-    {
-        //Пока на коленке для теста, не хочу потом конфликтовать с уроком. 
-
-        Tower enemyKing = _enemyTowers.FirstOrDefault(tower => tower.isKing);
-        Tower playerKing = _playerTowers.FirstOrDefault(tower => tower.isKing);
-
-        if(enemyKing == null && playerKing == null)
-        {
-            return "NoWinner";
-        }
-        if (enemyKing == null)
-        {
-            return "PlayerWin";
-        }
-        if (playerKing == null)
-        {
-            return "EnemyWin";
-        }
-
-        return "Default";
-
-        //
     }
 
     private T GetNearest<T>(in Vector3 currentPosition, List<T> objects, out float distance) where T : MonoBehaviour
@@ -113,5 +109,40 @@ public class MapInfo : MonoBehaviour
         }
 
         return nearest;
+    }
+
+    private void SubscribeDestroy<T>(List<T> objects) where T : IDestroyed
+    {
+        for (int i = 0; i < objects.Count; i++)
+        {
+            T obj = objects[i];
+
+            objects[i].Destroyed += RemoveAndUnsubscribe;
+
+            void RemoveAndUnsubscribe()
+            {
+                RemoveObjectFromList(objects, obj);
+                obj.Destroyed -= RemoveAndUnsubscribe;
+            }
+        }
+    }
+
+
+    private void AddObjectToList<T>(List<T> list, T obj) where T : IDestroyed
+    {
+        list.Add(obj);
+
+        void RemoveAndUnsubscribe()
+        {
+            RemoveObjectFromList(list, obj);
+            obj.Destroyed -= RemoveAndUnsubscribe;
+        }
+
+        obj.Destroyed += RemoveAndUnsubscribe;
+    }
+
+    private void RemoveObjectFromList<T>(List<T> list, T obj)
+    {
+        if (list.Contains(obj)) list.Remove(obj);
     }
 }

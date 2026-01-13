@@ -1,11 +1,12 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 public class Health : MonoBehaviour
 {
+    public event Action<float> UpdateHealth;
     [field: SerializeField] public float max { get; private set; } = 10f;
     private float _current;
-
-    [SerializeField] private SpriteRenderer healthLine;
 
     private void Start()
     {
@@ -15,13 +16,23 @@ public class Health : MonoBehaviour
     public void ApplyDamage(float value)
     {
         _current -= value;
-        if (_current < 0) Destroy(gameObject);
+        if (_current <= 0) _current = 0;
+        UpdateHealth?.Invoke(_current);
+    }
 
-        if(healthLine != null) healthLine.size = new Vector2(2f * (_current / max), 0.5f);
+    public void ApplyDelayDamage(float delay, float damage)
+    {
+        StartCoroutine(DelayDamage(delay, damage));
+    }
+
+    private IEnumerator DelayDamage(float delay, float damage)
+    {
+        yield return new WaitForSeconds(delay);
+        ApplyDamage(damage);
     }
 }
 
-interface IHealth
+public interface IHealth
 {
     Health health { get; }
 }

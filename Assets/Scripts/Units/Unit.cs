@@ -19,17 +19,17 @@ public class Unit : MonoBehaviour, IHealth, IDestroyed
 
     private UnitState _currentState;
 
-    private void Start()
+    public void Init(bool isEnemy)
     {
-        _animation.Init(this);
-        CreateStates();
+        this.isEnemy = isEnemy;
 
+        _animation.Init(this);
+
+        CreateStates();
         _currentState = _defaultState;
         _currentState.Init();
 
         health.UpdateHealth += CheckDestroy;
-        
-        Destroyed?.Invoke();
     }
 
     private void Update()
@@ -82,7 +82,7 @@ public class Unit : MonoBehaviour, IHealth, IDestroyed
         _animation.SetState(type);
     }
 #if UNITY_EDITOR
-    [Space(24)] [SerializeField] private bool _debug = false;
+    [Space(24)][SerializeField] private bool _debug = false;
     private void OnDrawGizmos()
     {
         if (_debug == false) return;

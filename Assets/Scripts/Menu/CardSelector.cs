@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,6 +17,11 @@ public class CardSelector : MonoBehaviour
 
     private void OnEnable()
     {
+        FillListFromManager();
+    }
+
+    private void FillListFromManager()
+    {
         _availableCards.Clear();
         for (int i = 0; i < _deckManager.AvailableCards.Count; i++)
         {
@@ -30,6 +34,7 @@ public class CardSelector : MonoBehaviour
             _selectedCards.Add(_deckManager.SelectedCards[i]);
         }
     }
+
     public void SetSelectToggleIndex(int index)
     {
         _selectToggleIndex = index;
@@ -40,5 +45,27 @@ public class CardSelector : MonoBehaviour
         _selectedCards[_selectToggleIndex] = _availableCards[cardID - 1];
         _selectedDeckUI.UpdateCardsList(SelectedCards);
         _availableDeckUI.UpdateCardsList(AvailableCards, SelectedCards);
+    }
+
+    public void SaveChanges()
+    {
+        _deckManager.ChangesDeck(SelectedCards, CloseChangesWindow);
+    }
+    public void CancelChanges()
+    {
+        FillListFromManager();
+        _selectedDeckUI.UpdateCardsList(SelectedCards);
+        _availableDeckUI.UpdateCardsList(AvailableCards, SelectedCards);
+        CloseChangesWindow();
+    }
+
+    [Space(24), Header("Canvases")]
+    [SerializeField] private GameObject _mainCanvas;
+    [SerializeField] private GameObject _cardSelectCanvas;
+
+    public void CloseChangesWindow()
+    {
+        _cardSelectCanvas.SetActive(false);
+        _mainCanvas.SetActive(true);
     }
 }

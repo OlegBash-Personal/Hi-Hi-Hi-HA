@@ -14,8 +14,8 @@ public class DeckLoader : MonoBehaviour
 
     public void StartLoad()
     {
-        Network.Instance.Post(UrlLibrary.MAIN + UrlLibrary.GETDECKINFO,
-        new Dictionary<string, string> { { "userID", "3"/* UserInfo.Instance.ID.ToString() */ } },
+        Network.Instance.Post(UrlLibrary.MAIN + UrlLibrary.GET_DECK_INFO,
+        new Dictionary<string, string> { { "userID", UserInfo.Instance.ID.ToString() } },
         SuccessLoad, ErrorLoad
         );
     }
